@@ -79,8 +79,8 @@ class TCPClient:
         self,
         server_host: str = DEFAULT_HOST,
         server_port: int = DEFAULT_PORT,
-        matricula: str   = "20239000313",
-        nome: str        = "Marcio Rodrigues",
+        matricula: str   = "12345678900",
+        nome: str        = "ALUNO_NOME",
         chunk_size: int  = CHUNK_SIZE,
         log_file: str    = LOG_FILE,
         scenario: str    = "A",
@@ -242,8 +242,8 @@ def parse_args():
     p.add_argument("filepath",                         help="Nome do arquivo a requisitar")
     p.add_argument("--host",      default=DEFAULT_HOST,help="Hostname do servidor")
     p.add_argument("--port",      type=int, default=DEFAULT_PORT, help="Porta TCP")
-    p.add_argument("--matricula", default="20239000313", help="Matrícula do aluno")
-    p.add_argument("--nome",      default="Marcio Rodrigues",help="Nome do aluno")
+    p.add_argument("--matricula", default="12345678900", help="Matrícula do aluno")
+    p.add_argument("--nome",      default="ALUNO_NOME",help="Nome do aluno")
     p.add_argument("--chunk",     type=int, default=CHUNK_SIZE,
                    help=f"Tamanho do chunk em bytes (padrão: {CHUNK_SIZE})")
     p.add_argument("--log-file",  default=LOG_FILE,    help="Arquivo CSV de métricas")

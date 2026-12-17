@@ -96,8 +96,8 @@ class RUDPServer:
         host: str       = "",
         port: int       = 9000,
         output_dir: str = "received_files",
-        matricula: str  = "20239000313",
-        nome: str       = "Marcio Rodrigues",
+        matricula: str  = "12345678900",
+        nome: str       = "ALUNO_NOME",
     ):
         self.host       = host
         self.port       = port
@@ -313,8 +313,8 @@ def parse_args():
     p.add_argument("--host", default="", help="Interface de bind (padrão: todas)")
     p.add_argument("--port", type=int, default=9000, help="Porta UDP (padrão: 9000)")
     p.add_argument("--output-dir", default="received_files", help="Diretório de saída (não usado em HTTP GET)")
-    p.add_argument("--matricula", default="20239000313", help="Matrícula do aluno")
-    p.add_argument("--nome", default="Marcio Rodrigues", help="Nome do aluno")
+    p.add_argument("--matricula", default="12345678900", help="Matrícula do aluno")
+    p.add_argument("--nome", default="ALUNO_NOME", help="Nome do aluno")
     return p.parse_args()
 
 

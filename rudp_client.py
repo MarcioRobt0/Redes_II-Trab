@@ -140,8 +140,8 @@ class RUDPClient:
         self,
         server_host: str  = "127.0.0.1",
         server_port: int  = 9000,
-        matricula: str    = "20239000313",
-        nome: str         = "Marcio Rodrigues",
+        matricula: str    = "12345678900",
+        nome: str         = "ALUNO_NOME",
         timeout: float    = TIMEOUT,
         max_retries: int  = MAX_RETRIES,
         chunk_size: int   = CHUNK_SIZE,
@@ -423,8 +423,8 @@ def parse_args():
     p.add_argument("filepath",               help="Nome do arquivo a requisitar")
     p.add_argument("--host",    default="127.0.0.1", help="Hostname do servidor")
     p.add_argument("--port",    type=int, default=9000, help="Porta UDP (padrão: 9000)")
-    p.add_argument("--matricula", default="20239000313", help="Matrícula do aluno")
-    p.add_argument("--nome",      default="Marcio Rodrigues",help="Nome do aluno")
+    p.add_argument("--matricula", default="12345678900", help="Matrícula do aluno")
+    p.add_argument("--nome",      default="ALUNO_NOME",help="Nome do aluno")
     p.add_argument("--timeout",  type=float, default=TIMEOUT,
                    help=f"Timeout em segundos (padrão: {TIMEOUT})")
     p.add_argument("--retries",  type=int,   default=MAX_RETRIES,

@@ -56,8 +56,8 @@ services:
       - "9000:9000/udp" # R-UDP - acessível no host para debug
     environment:
       - CONTAINER_ROLE=server
-      - MATRICULA=${MATRICULA:-20239000313}
-      - NOME_ALUNO=${NOME_ALUNO:-Marcio Rodrigues}
+      - MATRICULA=${MATRICULA:-12345678900}
+      - NOME_ALUNO=${NOME_ALUNO:-ALUNO_NOME}
     volumes:
       # Arquivos recebidos e logs ficam visíveis no host
       - ./received_tcp:/app/received_tcp
@@ -93,8 +93,8 @@ services:
       - DNS_SERVER_PORT=5353
       - DNS_TIMEOUT=1.0
       - DNS_MAX_RETRIES=5
-      - MATRICULA=${MATRICULA:-20239000313}
-      - NOME_ALUNO=${NOME_ALUNO:-Marcio Rodrigues}
+      - MATRICULA=${MATRICULA:-12345678900}
+      - NOME_ALUNO=${NOME_ALUNO:-ALUNO_NOME}
       - ARQUIVO_TESTE=${ARQUIVO_TESTE:-test_payload_1MB.bin}
       - NUM_RUNS=${NUM_RUNS:-15}        # execuções por cenário (10–30)
     volumes:

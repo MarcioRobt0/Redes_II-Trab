@@ -9,16 +9,16 @@ python3 tcp_server.py \
   --host 0.0.0.0 \
   --port 5001 \
   --output-dir /app/received_tcp \
-  --matricula "${MATRICULA:-20239000313}" \
-  --nome "${NOME_ALUNO:-Marcio Rodrigues}" &
+  --matricula "${MATRICULA:-12345678900}" \
+  --nome "${NOME_ALUNO:-ALUNO_NOME}" &
 PID_TCP=$!
 
 python3 rudp_server.py \
   --host 0.0.0.0 \
   --port 9000 \
   --output-dir /app/received_files \
-  --matricula "${MATRICULA:-20239000313}" \
-  --nome "${NOME_ALUNO:-Marcio Rodrigues}" &
+  --matricula "${MATRICULA:-12345678900}" \
+  --nome "${NOME_ALUNO:-ALUNO_NOME}" &
 PID_RUDP=$!
 
 echo "[SERVER] TCP pid=${PID_TCP}"

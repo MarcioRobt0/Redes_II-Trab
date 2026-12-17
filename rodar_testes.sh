@@ -4,8 +4,8 @@ set -euo pipefail   # sai imediatamente em qualquer erro não tratado
 SERVER_HOST="${SERVER_HOSTNAME:-www.redes.ufpi}"
 TCP_PORT="${TCP_PORT:-5001}"
 RUDP_PORT="${RUDP_PORT:-9000}"
-MATRICULA="${MATRICULA:-20239000313}"
-NOME_ALUNO="${NOME_ALUNO:-Marcio Rodrigues}"
+MATRICULA="${MATRICULA:-12345678900}"
+NOME_ALUNO="${NOME_ALUNO:-ALUNO_NOME}"
 ARQUIVO_TESTE="${ARQUIVO_TESTE:-test_payload_1MB.bin}"
 NUM_RUNS="${NUM_RUNS:-15}"         # execuções por cenário (10–30)
 IFACE="${IFACE:-eth0}"             # interface de rede do container

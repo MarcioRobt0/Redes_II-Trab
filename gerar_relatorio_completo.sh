@@ -1,8 +1,8 @@
 set -euo pipefail
 
 # Executa o pipeline completo:
-#   1. validacao_cruzada.py - logs/dados/metricas_consolidadas.csv
-#   2. gerar_graficos.py    - graficos_resultado/
+#   1. validacao_cruzada.py - logs/dados/metricas_<tamanho>.csv
+#   2. gerar_graficos.py    - graficos_resultado/<tamanho>/
 
 # Cores
 RED='\033[0;31m'
@@ -20,9 +20,28 @@ log_section() { echo -e "\n${BOLD}${CYAN}═════════════
                 echo -e "${BOLD}${CYAN}══════════════════════════════════════════════${NC}"; }
 
 # Diretórios
+# O rodar_testes.sh grava os resultados em tests/<tamanho>/ (ex.: tests/1MB/),
+# conforme o arquivo de teste usado. O tamanho pode ser passado como argumento:
+#   bash gerar_relatorio_completo.sh 1MB
+cd "$(dirname "$0")"
+
+ARQUIVO_TESTE="${ARQUIVO_TESTE:-test_payload_1MB.bin}"
+FILE_BASENAME=$(basename "${ARQUIVO_TESTE}")
+SIZE_LABEL=$(echo "${FILE_BASENAME}" | sed -E 's/test_payload_(.*)\.bin/\1/')
+if [[ "${SIZE_LABEL}" == "${FILE_BASENAME}" ]]; then
+    SIZE_LABEL="outros"
+fi
+SIZE_LABEL="${1:-${SIZE_LABEL}}"
+
+TEST_BASE_DIR="tests/${SIZE_LABEL}"
 DADOS_DIR="logs/dados"
-GRAFICOS_DIR="graficos_resultado"
-CSV_SAIDA="${DADOS_DIR}/metricas_consolidadas.csv"
+GRAFICOS_DIR="graficos_resultado/${SIZE_LABEL}"
+CSV_SAIDA="${DADOS_DIR}/metricas_${SIZE_LABEL}.csv"
+
+if [[ ! -d "${TEST_BASE_DIR}/logs" ]]; then
+    log_error "Resultados não encontrados em ${TEST_BASE_DIR}/logs. Rode o rodar_testes.sh antes."
+    exit 1
+fi
 
 log_section "PIPELINE COMPLETO — Validação + Gráficos"
 
@@ -37,9 +56,10 @@ mkdir -p "${DADOS_DIR}"
 # ----------------------------
 log_section "ETAPA 1 — Validação Cruzada"
 log_info "Executando validacao_cruzada.py..."
+log_info "Resultados lidos de: ${TEST_BASE_DIR}"
 log_info "Saída: ${CSV_SAIDA}"
 
-python3 validacao_cruzada.py --output "${CSV_SAIDA}"
+python3 validacao_cruzada.py --base-dir "${TEST_BASE_DIR}" --output "${CSV_SAIDA}"
 
 if [[ ! -f "${CSV_SAIDA}" ]]; then
     log_error "Arquivo ${CSV_SAIDA} não foi gerado!"

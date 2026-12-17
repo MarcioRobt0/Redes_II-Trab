@@ -134,8 +134,8 @@ class TCPServer:
         host: str       = DEFAULT_HOST,
         port: int       = DEFAULT_PORT,
         output_dir: str = OUTPUT_DIR,
-        matricula: str  = "20239000313",
-        nome: str       = "Marcio Rodrigues",
+        matricula: str  = "12345678900",
+        nome: str       = "ALUNO_NOME",
     ):
         self.host          = host
         self.port          = port
@@ -181,8 +181,8 @@ def parse_args():
     p.add_argument("--host", default=DEFAULT_HOST, help="Interface de bind")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help="Porta TCP")
     p.add_argument("--output-dir", default=OUTPUT_DIR, help="Diretório de saída (não usado em HTTP GET, mas mantido por compatibilidade)")
-    p.add_argument("--matricula", default="20239000313", help="Matrícula do aluno")
-    p.add_argument("--nome", default="Marcio Rodrigues", help="Nome do aluno")
+    p.add_argument("--matricula", default="12345678900", help="Matrícula do aluno")
+    p.add_argument("--nome", default="ALUNO_NOME", help="Nome do aluno")
     return p.parse_args()
 
 

@@ -67,10 +67,12 @@ docker compose exec redes_client bash /app/rodar_testes.sh
 docker compose exec redes_client bash /app/gerar_relatorio_completo.sh
 ```
 
+Os testes gravam logs e capturas em `tests/<tamanho>/` (ex.: `tests/1MB/`), conforme o arquivo de teste usado. O relatório lê dessa pasta; para outro tamanho, passe-o como argumento (`bash /app/gerar_relatorio_completo.sh 512KB`).
+
 **Saída**:
 ```
-logs/dados/metricas_consolidadas.csv         ← tabela com todas as métricas
-graficos_resultado/
+logs/dados/metricas_<tamanho>.csv            ← tabela com todas as métricas
+graficos_resultado/<tamanho>/
   ├─ grafico1_throughput_medio.png
   ├─ grafico2_tempo_transferencia.png
   ├─ grafico3_discrepancia_app_rede.png
